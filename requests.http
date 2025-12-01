@@ -1,0 +1,25 @@
+@baseUrl = http://127.0.0.1:8000
+
+
+### GET index
+GET {{baseUrl}}
+
+###
+
+### POST api token
+# @name login
+POST {{baseUrl}}/api/token/
+Content-Type: application/json
+
+{
+  "username": "lima",
+  "password": "abc@1234"
+}
+
+@authToken = {{login.response.body.access}}
+
+###
+
+### GET tarefas
+GET {{baseUrl}}/tarefas/
+Authorization: Bearer {{authToken}}
