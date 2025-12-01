@@ -30,4 +30,4 @@ class TarefasViewSet(viewsets.ModelViewSet):
     """
     queryset = Tarefas.objects.all()
     serializer_class = TarefasSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = []
